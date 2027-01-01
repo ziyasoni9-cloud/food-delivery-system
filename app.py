@@ -1,4 +1,5 @@
 import streamlit as st
+import pandas as pd
 import sqlite3
 import subprocess
 import os
@@ -68,7 +69,11 @@ elif page == "Menu":
         FROM menu_items m
         JOIN restaurants r ON r.id=m.restaurant_id
     """)
-    st.dataframe(data, use_container_width=True)
+    df = pd.DataFrame(
+        data,
+        columns=["Item ID", "Restaurant Name", "Food Item", "Price (₹)"]
+    )
+    st.dataframe(df, width="stretch")
 
 elif page == "Place Order":
     st.subheader("Place a New Order")
@@ -138,8 +143,11 @@ elif page == "Orders":
         FROM orders ORDER BY id DESC
     """)
 
-    st.dataframe(data, use_container_width=True)
-
+    df = pd.DataFrame(
+        data,
+        columns=["Order ID", "Customer ID", "Partner ID", "Status", "Priority"]
+    )
+    st.dataframe(df, width="stretch")
 elif page == "Top Restaurants":
     st.subheader("Top 5 Restaurants by Revenue")
 
@@ -154,5 +162,9 @@ elif page == "Top Restaurants":
         ORDER BY revenue DESC
         LIMIT 5
     """)
+    df = pd.DataFrame(
+        data,
+        columns=["Restaurant Name", "Total Orders", "Total Revenue (₹)"]
+    )
 
-    st.dataframe(data, use_container_width=True)
+    st.dataframe(df, width="stretch")
