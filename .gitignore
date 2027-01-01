@@ -4,4 +4,7 @@ food.db
 *.sqlite
 *.sqlite3
 food_delivery.zip
+venv/
+__pycache__/
+main_backup.cpp
 
