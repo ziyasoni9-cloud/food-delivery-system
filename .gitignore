@@ -1,0 +1,7 @@
+food
+food.db
+*.db
+*.sqlite
+*.sqlite3
+food_delivery.zip
+
